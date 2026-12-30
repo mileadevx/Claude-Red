@@ -8,7 +8,7 @@ jobs:
     if: >
       github.event.issue.pull_request &&
       contains(github.event.comment.body, '/apply-optimize')
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       pull-requests: write
       contents: write

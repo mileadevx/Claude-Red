@@ -4,7 +4,7 @@ on:
     paths: ['**/SKILL.md']
 jobs:
   review:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       pull-requests: write
       contents: read
